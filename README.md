@@ -41,7 +41,7 @@ Cloudflare Workers + D1，前端是不需要 build 的 HTML / CSS / ES modules�
 
 ### 換卡片風格
 
-複製 `public/skins/classic.css` 改樣式，再把 `index.html` 的 `<link>` 指過去。卡片的 HTML 結構寫在該檔案開頭。
+目前用 `festival.css`（森林音樂祭），另有 `classic.css`（撲克牌）。複製其中一個改樣式，再把 `index.html` 的 `<link>` 指過去。卡片的 HTML 結構寫在 `classic.css` 開頭。
 
 ## 匯入格式
 

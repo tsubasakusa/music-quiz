@@ -1,4 +1,64 @@
-/* 特效畫布在播放器後面：YouTube 影片揭曉後，煙火不會蓋到它 */
+/* 森林音樂祭 × 綜藝字卡。只用在遊戲頁，後台維持 base.css 的樣子 */
+
+/*
+ * 換字型：把檔案放進 /fonts/，在這裡加 @font-face，再改下面兩個變數。
+ *   --display  大標題、字卡、按鈕
+ *   --font     內文、歌名、歌手（需要涵蓋繁中、日文漢字與假名）
+ */
+:root {
+  --display: 'Mochiy Pop One', 'Chiron GoRound TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font: 'Chiron GoRound TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+
+  --ink: #14231c;
+  --cream: #fff3d6;
+  --paper: #fffaf0;
+  --deep: #0c4a3a;
+  --green: #1b7a4b;
+  --leaf: #58ad4b;
+  --lime: #b4d14a;
+  --red: #d7331d;
+  --yellow: #ffc72c;
+  --teal: #1b9c9a;
+  --pink: #ff9db0;
+
+  --bg: var(--cream);
+  --surface: var(--paper);
+  --text: var(--ink);
+  --muted: #4c5a50;
+  --line: var(--ink);
+  --accent: var(--red);
+  --on-accent: #fff;
+  --fire: #b3230f;
+  --sun: var(--teal);
+  color-scheme: light;
+
+  --rays: repeating-conic-gradient(from 0deg at 50% 100%, var(--yellow) 0 7.5deg, #ffd65c 0 15deg);
+  /* 主站森林的樹，簡化成一排排三角形 */
+  --woods: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath fill='%230f5543' d='M24 6l18 36H6zM72 54l18 36H54z'/%3E%3C/svg%3E");
+}
+
+body {
+  font-weight: 500;
+}
+
+body[data-screen='game'] {
+  background: var(--woods), var(--deep);
+}
+
+body[data-screen='end'] {
+  background: var(--rays) fixed;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+strong {
+  font-weight: 900;
+}
+
 #fx {
   position: fixed;
   inset: 0;
@@ -8,84 +68,343 @@
   pointer-events: none;
 }
 
+/* ---------- 共用零件 ---------- */
+.site-header {
+  background: var(--ink);
+  border: 0;
+}
+
+.brand {
+  color: var(--cream);
+}
+
+.brand span {
+  color: var(--yellow);
+}
+
 .hud {
   display: flex;
-  gap: 1.25rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  gap: 0.5rem;
+}
+
+.hud span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.8rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.hud span + span {
+  background: var(--lime);
 }
 
 .hud b {
-  color: var(--text);
+  font-family: var(--display);
   font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.btn {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--yellow);
+}
+
+.btn:active:not(:disabled) {
+  translate: 0 4px;
+  box-shadow: none;
+}
+
+.btn.primary {
+  border-color: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #b92612;
+}
+
+input {
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+
+label {
+  font-weight: 900;
+}
+
+/* 綜藝字卡：粗外框、微微傾斜、用力蓋上來 */
+.telop {
+  -webkit-text-stroke: 0.22em var(--ink);
+  paint-order: stroke fill;
+  color: var(--yellow);
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.25;
+  rotate: -3deg;
+  transform-origin: left center;
+  animation: slam 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.telop span {
+  display: block;
+  color: #fff;
+}
+
+.telop.miss {
+  color: #8fd3e6;
+  rotate: 2deg;
+}
+
+@keyframes slam {
+  from {
+    transform: scale(2.2);
+    opacity: 0;
+  }
 }
 
 /* ---------- 選主題 ---------- */
-#lobby h1,
-#end h1 {
-  font-size: clamp(2.2rem, 8vw, 3.5rem);
+body[data-screen='lobby'] main {
+  padding-top: 0;
 }
 
-.lead {
-  margin-top: 0.4rem;
-  font-size: 1.1rem;
-  color: var(--muted);
+.hero {
+  display: grid;
+  justify-items: center;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  background: var(--rays);
+  border-bottom: 6px solid var(--ink);
+}
+
+.logo {
+  display: flex;
+  gap: clamp(0.3rem, 1vw, 0.7rem);
+  font-size: clamp(3.2rem, 11vw, 6.5rem);
+}
+
+.logo span {
+  display: grid;
+  place-items: center;
+  width: 1.32em;
+  height: 1.42em;
+  border: 5px solid var(--ink);
+  border-radius: 0.14em;
+  line-height: 1;
+  rotate: -5deg;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0.07em 0 var(--ink);
+}
+
+.logo span:nth-child(2) {
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  rotate: 4deg;
+  translate: 0 0.1em;
+}
+
+.logo span:nth-child(3) {
+  background: var(--teal);
+  color: var(--ink);
+  rotate: -3deg;
+}
+
+.logo span:nth-child(4) {
+  border-radius: 0.66em 0.66em 0.14em 0.14em;
+  background: var(--lime);
+  color: var(--ink);
+  rotate: 6deg;
+  translate: 0 0.08em;
+}
+
+.tagline {
+  z-index: 1;
+  margin: 1.6rem 1.25rem -0.6rem;
+  padding: 0.3rem 1.1rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: clamp(1rem, 3.4vw, 1.35rem);
+  font-weight: 900;
+  text-align: center;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 30vw, 32rem);
+  object-fit: cover;
+  object-position: 50% 100%;
 }
 
 .rules {
-  max-width: 40rem;
-  margin: 1.5rem 0 2.5rem;
-  padding-left: 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.rules strong {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.rules li:nth-child(2) strong {
+  border-radius: 8px;
+  background: var(--pink);
+}
+
+.rules li:nth-child(3) strong {
+  border-radius: 50% 50% 8px 8px;
+  background: var(--lime);
+}
+
+.section-title {
+  margin-top: 2rem;
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
 }
 
 .themes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.1rem;
   margin-top: 1rem;
 }
 
+/* 每個主題是一塊舞台看板，右下角的圖形輪流換 */
 .theme {
+  --panel: var(--yellow);
+  --shape: var(--red);
+  position: relative;
   display: grid;
-  gap: 0.15rem;
+  gap: 0.1rem;
   align-content: start;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: inherit;
+  min-height: 8.5rem;
+  padding: 0.9rem 5rem 0.9rem 1.1rem;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: translate 0.15s, rotate 0.15s;
+}
+
+.theme::after {
+  content: '';
+  position: absolute;
+  right: -1.2rem;
+  bottom: -1.2rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--shape) 0 25%, var(--ink) 0 50%, var(--shape) 0 75%, var(--cream) 0);
+}
+
+.theme:nth-child(4n + 2) {
+  --panel: var(--teal);
+  --shape: var(--yellow);
+}
+
+.theme:nth-child(4n + 3) {
+  --panel: var(--pink);
+  --shape: var(--teal);
+}
+
+.theme:nth-child(4n) {
+  --panel: var(--lime);
+  --shape: var(--green);
+}
+
+.theme:nth-child(even)::after {
+  right: 0;
+  bottom: 0;
+  border-radius: 0;
+  /* 左右兩個直角三角形拼成一棵樹 */
+  background: linear-gradient(to bottom right, transparent 50%, var(--shape) 0) 0 0 / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent 50%, var(--ink) 0) 100% 0 / 50% 100% no-repeat;
 }
 
 .theme:hover:not(:disabled) {
-  border-color: var(--accent);
+  translate: 0 -4px;
+  rotate: -1deg;
 }
 
 .theme:disabled {
   border-style: dashed;
   background: none;
-  color: var(--muted);
   cursor: not-allowed;
 }
 
+.theme:disabled::after {
+  opacity: 0.25;
+}
+
 .theme strong {
-  font-family: var(--serif);
-  font-size: 1.15rem;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.35;
 }
 
-.theme span {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* ---------- 播放與作答 ---------- */
+/* ---------- 舞台與作答 ---------- */
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: center;
+}
+
+/* 紅色屋頂和波浪簾在播放器上方，不蓋到影片 */
+.booth {
+  padding: 0 14px 14px;
+  border-radius: 14px;
+  background: var(--ink);
+}
+
+.booth::before {
+  content: '';
+  display: block;
+  height: 46px;
+  margin: 0 -14px 6px;
+  border-radius: 14px 14px 0 0;
+  background: radial-gradient(circle at 50% 0, var(--red) 0 18px, transparent 18.5px) 0 26px / 72px 20px repeat-x,
+    radial-gradient(circle at 50% 0, var(--cream) 0 18px, transparent 18.5px) 36px 26px / 72px 20px repeat-x,
+    linear-gradient(var(--red) 26px, transparent 0);
 }
 
 .player {
@@ -95,7 +414,6 @@
   min-height: 200px;
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius);
   background: #000;
 }
 
@@ -112,9 +430,9 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 0.6rem;
-  background: var(--felt-deep);
-  color: var(--on-felt);
+  gap: 0.7rem;
+  background: repeating-conic-gradient(at 50% 45%, var(--teal) 0 10deg, #23aeab 0 20deg);
+  color: var(--ink);
 }
 
 .player.revealed .cover {
@@ -130,19 +448,22 @@
   visibility: hidden;
 }
 
-.cover-hint {
-  min-height: 1.7em;
+.cover-hint:not(:empty) {
+  padding: 0 0.6rem;
+  background: var(--ink);
+  color: var(--cream);
   font-size: 0.9rem;
+  text-align: center;
 }
 
 .vinyl {
-  width: clamp(5rem, 14vw, 9rem);
+  width: clamp(5.5rem, 14vw, 9.5rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle, var(--felt-deep) 0 4%, var(--sun) 4.5% 17%, transparent 17.5%),
-    conic-gradient(#fff3 0 4%, transparent 10% 46%, #fff3 50% 54%, transparent 60% 96%, #fff3),
-    repeating-radial-gradient(circle, #161616 0 2px, #232323 2px 4px);
+    radial-gradient(circle, var(--ink) 0 4%, transparent 4.5%),
+    radial-gradient(circle, transparent 0 24%, var(--ink) 24.5% 40%, #2c4036 40.5% 42%, var(--ink) 42.5% 54%, #2c4036 54.5% 56%, var(--ink) 56.5%),
+    conic-gradient(var(--red) 0 25%, var(--yellow) 0 50%, var(--red) 0 75%, var(--cream) 0);
   animation: spin 3s linear infinite paused;
 }
 
@@ -159,6 +480,10 @@
 .panel {
   display: grid;
   gap: 0.9rem;
+  padding: 1.3rem;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: var(--cream);
 }
 
 .panel form {
@@ -166,9 +491,22 @@
   gap: 0.9rem;
 }
 
+.question {
+  font-size: 1.45rem;
+}
+
+.question span {
+  display: table;
+  margin-bottom: 0.4rem;
+  padding: 0.05rem 0.8rem;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.15rem;
+  rotate: -2deg;
+}
+
 .song-title {
-  font-family: var(--serif);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 900;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -178,17 +516,25 @@
 .table {
   margin-top: 1.5rem;
   padding: 0.8rem 0 1rem;
-  border-radius: var(--radius);
-  background: var(--felt);
-  color: var(--on-felt);
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  background: var(--yellow);
 }
 
 .table-head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-inline: 1.1rem;
+  font-weight: 900;
   text-align: center;
+}
+
+.table-head span {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .timeline {
@@ -222,32 +568,69 @@
   flex: none;
   width: 2.75rem;
   height: 9rem;
-  border: 2px dashed color-mix(in srgb, var(--on-felt) 55%, transparent);
-  border-radius: 8px;
-  background: none;
-  color: var(--on-felt);
-  font-size: 1.4rem;
+  border: 3px dashed var(--ink);
+  border-radius: 10px;
+  background: #ffe08a;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.5rem;
   cursor: pointer;
 }
 
 .slot:hover {
-  border-color: var(--sun);
-  background: var(--felt-deep);
+  border-style: solid;
+  background: var(--red);
+  color: #fff;
+}
+
+/* ---------- 結束 ---------- */
+#end {
+  text-align: center;
+}
+
+/* 標題與按鈕疊在紙花上面 */
+#end > :not(.table) {
+  position: relative;
+  z-index: 6;
+}
+
+#end .telop {
+  -webkit-text-stroke-width: 0.13em;
+  color: #fff;
+  padding-top: 1rem;
+  font-size: clamp(2.4rem, 9vw, 5.5rem);
+  transform-origin: center;
+}
+
+.lead {
+  margin: 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+#end .table {
+  background: var(--deep);
 }
 
 @media (max-width: 44rem) {
-  .stage {
-    grid-template-columns: 1fr;
+  .stage,
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+
+  .hud span {
+    padding-inline: 0.6rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vinyl {
+  .vinyl,
+  .telop {
     animation: none;
   }
-}
 
-#end .btn {
-  margin-top: 1rem;
+  .theme {
+    transition: none;
+  }
 }

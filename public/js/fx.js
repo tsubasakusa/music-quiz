@@ -2,7 +2,7 @@
 const canvas = document.getElementById('fx');
 const ctx = canvas.getContext('2d');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const COLORS = ['#e8b450', '#f08a5d', '#74b06c', '#6fb0d8', '#f4f1d8'];
+const COLORS = ['#ffc72c', '#d7331d', '#1b9c9a', '#ff9db0', '#b4d14a'];
 
 let particles = [];
 let frame = 0;
@@ -40,12 +40,23 @@ function tick(now) {
   frame = particles.length ? requestAnimationFrame(tick) : 0;
 }
 
+/** 火花是三角形、圓形、半圓，跟場景的幾何圖形一致 */
 function drawSpark(p, t) {
-  ctx.globalAlpha = 1 - t * t;
+  ctx.globalAlpha = 1 - t * t * t;
   ctx.fillStyle = p.color;
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.spin * p.age);
   ctx.beginPath();
-  ctx.arc(p.x, p.y, p.size * (1 - t * 0.6), 0, Math.PI * 2);
+  if (p.shape === 0) {
+    ctx.moveTo(0, -p.size);
+    ctx.lineTo(p.size, p.size);
+    ctx.lineTo(-p.size, p.size);
+  } else {
+    ctx.arc(0, 0, p.size, 0, p.shape === 1 ? Math.PI * 2 : Math.PI);
+  }
   ctx.fill();
+  ctx.restore();
 }
 
 export function fireworks(bursts = 5) {
@@ -55,13 +66,13 @@ export function fireworks(bursts = 5) {
     const x = random(0.1, 0.9) * innerWidth;
     const y = random(0.12, 0.6) * innerHeight;
     const color = COLORS[b % COLORS.length];
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < 60; i++) {
       const angle = random(0, Math.PI * 2);
       const speed = random(80, 420);
       sparks.push({
         x, y, color,
         vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-        size: random(1.5, 3.5), drag: 1.8, gravity: 160,
+        size: random(4, 9), shape: i % 3, spin: random(-8, 8), drag: 1.8, gravity: 160,
         age: -b * 0.28, life: random(0.9, 1.6), draw: drawSpark,
       });
     }

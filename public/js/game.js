@@ -19,6 +19,8 @@ let autoplayTimer;
 const show = (id) => {
   for (const section of ['lobby', 'game', 'end']) $(section).hidden = section !== id;
   $('hud').hidden = id === 'lobby';
+  document.body.dataset.screen = id;
+  scrollTo(0, 0);
 };
 
 // ---------- 播放 ----------
@@ -245,20 +247,24 @@ function renderGuess(notice) {
         disabled: !game.tokens || !game.deck.length,
       })));
   $('panel').replaceChildren(
-    el('h2', { textContent: '這是哪首歌？' }),
+    el('h2', { className: 'question' },
+      el('span', { textContent: `第 ${game.stats.rounds + 1} 題` }), '這是哪首歌？'),
     ...(notice ? [el('p', { className: 'muted', role: 'status', textContent: notice })] : []),
     form,
   );
 }
 
 function renderPlace({ titleOk, artistOk }, guessed) {
+  const allCorrect = titleOk && artistOk;
   let verdict = '這首歌是';
-  if (titleOk && artistOk) verdict = '全部答對，得到一枚代幣！';
+  if (allCorrect) verdict = '得到一枚代幣。這首歌是';
   else if (titleOk) verdict = '歌名對了，原唱不對。這首歌是';
   else if (artistOk) verdict = '原唱對了，歌名不對。這首歌是';
   else if (guessed) verdict = '沒猜中。這首歌是';
   $('panel').replaceChildren(
-    el('p', { role: 'status', textContent: verdict }),
+    el('div', { role: 'status' },
+      allCorrect && el('p', { className: 'telop hit', textContent: '全部猜中！' }),
+      el('p', { textContent: verdict })),
     songHeading(),
     el('p', { className: 'muted', textContent: '在下面的牌桌選一個位置，把它排進年代順序。' }),
     el('div', { className: 'actions' },
@@ -277,7 +283,8 @@ function renderResult(correct) {
     onclick: () => (won ? finish() : nextSong()),
   });
   $('panel').replaceChildren(
-    el('h2', { role: 'status', textContent: correct ? `排對了，${game.song.year} 年` : `排錯了，是 ${game.song.year} 年` }),
+    el('h2', { role: 'status', className: `telop ${correct ? 'hit' : 'miss'}` },
+      correct ? '排對了！' : '可惜！', el('span', { textContent: `${game.song.year} 年` })),
     songHeading(),
     el('p', { className: 'muted', textContent: correct ? '這張歌牌留在你的序列裡。' : '這張歌牌會被棄掉。' }),
     el('div', { className: 'actions' }, next),
