@@ -1,0 +1,116 @@
+/*
+ * 卡片風格：經典撲克牌。
+ * 要做新風格就複製這個檔案改樣式，再把 index.html 的 <link> 指過去；遊戲程式不用動。
+ * 卡片的 HTML 結構（js/card.js）：
+ *   .card[data-suit="spade|heart|club|diamond"]        花色依年代的十位數輪替
+ *     .card-corner.top / .card-corner.bottom  > b（兩位數年份）+ i（花色符號）
+ *     .card-year  .card-title  .card-artist
+ *   .card.back     蓋著的牌
+ *   .card.correct / .card.wrong   剛揭曉的牌
+ */
+.card {
+  --ink: #23241f;
+  flex: none;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  width: 7.5rem;
+  height: 10.5rem;
+  padding: 1.9rem 0.6rem;
+  border-radius: 9px;
+  background: #fdfcf6;
+  color: var(--ink);
+  box-shadow: 0 2px 5px #0006;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.card[data-suit='heart'],
+.card[data-suit='diamond'] {
+  --ink: #b3261e;
+}
+
+.card-year {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.card-title,
+.card-artist {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #23241f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.card-artist {
+  -webkit-line-clamp: 1;
+  color: #5c5d55;
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.card-corner {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.card-corner i {
+  font-style: normal;
+}
+
+.card-corner.top {
+  top: 0.45rem;
+  left: 0.45rem;
+}
+
+.card-corner.bottom {
+  right: 0.45rem;
+  bottom: 0.45rem;
+  rotate: 180deg;
+}
+
+.card.back {
+  border: 6px solid #fdfcf6;
+  background: repeating-conic-gradient(#8f2f22 0 25%, #a8402f 0 50%) 0 0 / 14px 14px;
+  color: #fdfcf6;
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 900;
+}
+
+.card.correct {
+  box-shadow: 0 0 0 4px #e8b450, 0 2px 5px #0006;
+  animation: flip 0.5s ease-out;
+}
+
+.card.wrong {
+  filter: grayscale(0.7) brightness(0.85);
+  rotate: 5deg;
+  animation: flip 0.5s ease-out;
+}
+
+@keyframes flip {
+  from {
+    transform: perspective(600px) rotateY(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none !important;
+  }
+}

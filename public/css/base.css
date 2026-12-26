@@ -1,0 +1,165 @@
+/* 色票沿用 chouna.app 主站 */
+:root {
+  --bg: #f3f0e4;
+  --surface: #fbfaf2;
+  --text: #22301f;
+  --muted: #5d6751;
+  --line: #d9d5bf;
+  --accent: #2f6b3c;
+  --on-accent: #fbfaf2;
+  --accent-soft: #dde8cf;
+  --fire: #b04424;
+  --sun: #e8b450;
+  --felt: #24503a;
+  --felt-deep: #1b3e2d;
+  --on-felt: #e6eddc;
+  --radius: 14px;
+  --font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --serif: 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1611;
+    --surface: #162019;
+    --text: #e3e8d8;
+    --muted: #97a28d;
+    --line: #29362c;
+    --accent: #8fca84;
+    --on-accent: #0e1611;
+    --accent-soft: #1d3223;
+    --fire: #f08a5d;
+    --felt: #1b3a2a;
+    --felt-deep: #142c20;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.7;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--fire);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-inline: max(1.25rem, calc((100% - 64rem) / 2));
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+main {
+  width: min(100% - 2.5rem, 64rem);
+  margin-inline: auto;
+  padding-block: 1.5rem 4rem;
+}
+
+.btn {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>年代歌牌｜chouna.app</title>
+    <meta name="description" content="聽一首歌，猜歌名和原唱，再把它排進正確的年代。排滿十張歌牌就獲勝。" />
+    <link rel="canonical" href="https://music-quiz.chouna.app/" />
+    <meta property="og:title" content="年代歌牌" />
+    <meta property="og:description" content="聽一首歌，猜歌名和原唱，再把它排進正確的年代。" />
+    <meta property="og:url" content="https://music-quiz.chouna.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/game.css" />
+    <!-- 換卡片風格：改這一行指向 /skins/ 底下的其他檔案 -->
+    <link rel="stylesheet" href="/skins/classic.css" />
+    <script type="module" src="/js/game.js"></script>
+  </head>
+  <body>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <header class="site-header">
+      <a class="brand" href="https://chouna.app">chouna<span>.app</span></a>
+      <div class="hud" id="hud" hidden>
+        <span>歌牌 <b id="card-count"></b></span>
+        <span>代幣 <b id="token-count"></b></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="lobby">
+        <h1>年代歌牌</h1>
+        <p class="lead">聽一首歌，把它排進正確的年代。排滿十張就獲勝。</p>
+        <ul class="rules">
+          <li>猜中<strong>歌名和原唱</strong>，得到一枚代幣。</li>
+          <li>排對年代，歌牌留在你的序列；排錯就棄掉。同年放前後都算對。</li>
+          <li>開局有兩枚代幣，花一枚可以換一首歌。</li>
+        </ul>
+        <h2>選一個主題</h2>
+        <div class="themes" id="themes"><p class="muted">載入歌單中…</p></div>
+      </section>
+
+      <section id="game" hidden>
+        <div class="stage">
+          <div class="player" id="player">
+            <div id="yt"></div>
+            <!-- 揭曉前的遮罩。要改成別的遮蔽方式，只需要動這一塊和 .player.revealed -->
+            <div class="cover">
+              <div class="vinyl" aria-hidden="true"></div>
+              <button type="button" class="btn" id="play">播放</button>
+              <p class="cover-hint" id="cover-hint" role="status"></p>
+            </div>
+          </div>
+          <div class="panel" id="panel"></div>
+        </div>
+        <div class="table">
+          <div class="table-head">
+            <span>早</span>
+            <p id="table-hint" role="status"></p>
+            <span>晚</span>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <section id="end" hidden>
+        <h1 id="end-title"></h1>
+        <p class="lead" id="end-text"></p>
+        <button type="button" class="btn primary" id="again">再玩一局</button>
+        <div class="table"><div class="timeline wrap" id="end-timeline"></div></div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+/* 特效畫布在播放器後面：YouTube 影片揭曉後，煙火不會蓋到它 */
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hud {
+  display: flex;
+  gap: 1.25rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud b {
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+/* ---------- 選主題 ---------- */
+#lobby h1,
+#end h1 {
+  font-size: clamp(2.2rem, 8vw, 3.5rem);
+}
+
+.lead {
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.rules {
+  max-width: 40rem;
+  margin: 1.5rem 0 2.5rem;
+  padding-left: 1.2rem;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.theme {
+  display: grid;
+  gap: 0.15rem;
+  align-content: start;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.theme:disabled {
+  border-style: dashed;
+  background: none;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.theme strong {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.theme span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- 播放與作答 ---------- */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.player {
+  position: relative;
+  z-index: 6;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  background: var(--felt-deep);
+  color: var(--on-felt);
+}
+
+.player.revealed .cover {
+  display: none;
+}
+
+/* 瀏覽器擋下自動播放時，讓點擊穿過遮罩，直接按到 YouTube 的播放鍵 */
+.player.tap-through .cover {
+  pointer-events: none;
+}
+
+.player.tap-through #play {
+  visibility: hidden;
+}
+
+.cover-hint {
+  min-height: 1.7em;
+  font-size: 0.9rem;
+}
+
+.vinyl {
+  width: clamp(5rem, 14vw, 9rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--felt-deep) 0 4%, var(--sun) 4.5% 17%, transparent 17.5%),
+    conic-gradient(#fff3 0 4%, transparent 10% 46%, #fff3 50% 54%, transparent 60% 96%, #fff3),
+    repeating-radial-gradient(circle, #161616 0 2px, #232323 2px 4px);
+  animation: spin 3s linear infinite paused;
+}
+
+.player.playing .vinyl {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.panel form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.song-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 牌桌 ---------- */
+.table {
+  margin-top: 1.5rem;
+  padding: 0.8rem 0 1rem;
+  border-radius: var(--radius);
+  background: var(--felt);
+  color: var(--on-felt);
+}
+
+.table-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 1.1rem;
+  text-align: center;
+}
+
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 13rem;
+  padding: 0.8rem 1.1rem;
+  overflow-x: auto;
+}
+
+/* 用 auto margin 置中，內容超出時才不會把最左邊的牌切掉 */
+.timeline > :first-child {
+  margin-left: auto;
+}
+
+.timeline > :last-child {
+  margin-right: auto;
+}
+
+.timeline.wrap {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timeline.wrap > * {
+  margin: 0;
+}
+
+.slot {
+  flex: none;
+  width: 2.75rem;
+  height: 9rem;
+  border: 2px dashed color-mix(in srgb, var(--on-felt) 55%, transparent);
+  border-radius: 8px;
+  background: none;
+  color: var(--on-felt);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.slot:hover {
+  border-color: var(--sun);
+  background: var(--felt-deep);
+}
+
+@media (max-width: 44rem) {
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl {
+    animation: none;
+  }
+}
+
+#end .btn {
+  margin-top: 1rem;
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>歌單後台｜年代歌牌</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <script type="module" src="/js/admin.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">年代歌牌<span> 後台</span></a>
+      <button type="button" class="btn" id="logout" hidden>登出</button>
+    </header>
+    <main>
+      <form id="login" class="narrow" hidden>
+        <h1>登入後台</h1>
+        <label>管理金鑰<input id="key" type="password" autocomplete="current-password" required /></label>
+        <p class="error" id="login-error" role="alert"></p>
+        <button class="btn primary">登入</button>
+      </form>
+
+      <div id="app" hidden>
+        <section>
+          <div class="head">
+            <h2>歌單</h2>
+            <button type="button" class="btn" id="new-playlist">新增歌單</button>
+          </div>
+          <ul class="playlists" id="playlists"></ul>
+        </section>
+
+        <section>
+          <div class="head">
+            <h2>歌曲</h2>
+            <div class="actions">
+              <button type="button" class="btn" id="open-import">匯入</button>
+              <button type="button" class="btn primary" id="new-song">新增歌曲</button>
+            </div>
+          </div>
+          <div class="filters">
+            <label>搜尋<input id="search" type="search" placeholder="歌名、歌手或年代" /></label>
+            <label>歌單<select id="filter"></select></label>
+          </div>
+          <p class="muted" id="song-count"></p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>年代</th><th>歌名</th><th>歌手</th><th>歌單</th><th></th></tr></thead>
+              <tbody id="songs"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="song-dialog">
+      <form id="song-form">
+        <h2 id="song-dialog-title"></h2>
+        <label>YouTube 連結<input name="youtube" required /></label>
+        <div id="preview" class="preview" hidden></div>
+        <button type="button" class="btn" id="preview-button">試播，確認可以嵌入</button>
+        <div class="columns">
+          <label>歌曲名稱<input name="title" required /></label>
+          <label>歌手（原唱）<input name="artist" required /></label>
+          <label>發行年代<input name="year" inputmode="numeric" pattern="[0-9]{4}" title="四位數的西元年" required /></label>
+          <label>從第幾秒開始播<input name="startSec" placeholder="0 或 1:15" /></label>
+          <label>歌名的其他寫法<input name="titleAliases" placeholder="用 | 分隔" /></label>
+          <label>歌手的其他寫法<input name="artistAliases" placeholder="例：Jay Chou|周董" /></label>
+        </div>
+        <fieldset><legend>放進哪些歌單</legend><div id="song-playlists" class="checks"></div></fieldset>
+        <p class="error" role="alert"></p>
+        <div class="actions">
+          <button class="btn primary">儲存</button>
+          <button type="button" class="btn" data-close>取消</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="playlist-dialog">
+      <form id="playlist-form">
+        <h2 id="playlist-dialog-title"></h2>
+        <label>名稱<input name="name" maxlength="60" required placeholder="例：台語歌" /></label>
+        <label>說明<input name="description" maxlength="200" /></label>
+        <p class="error" role="alert"></p>
+        <div class="actions">
+          <button class="btn primary">儲存</button>
+          <button type="button" class="btn" data-close>取消</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="import-dialog">
+      <form id="import-form">
+        <h2>匯入歌曲</h2>
+        <p class="muted">
+          從 Google 試算表或 Excel 複製貼上，或選一個 CSV 檔。沒有標題列時，欄位順序是：
+          YouTube 連結、歌名、歌手、年代、主題、開始秒數、歌名別名、歌手別名。只有前四欄必填，同一欄多個值用 | 分隔。
+          已經有的影片會更新，不會重複。
+        </p>
+        <label>CSV 檔<input type="file" id="import-file" accept=".csv,.tsv,.txt" /></label>
+        <label>內容<textarea name="text" rows="7" required></textarea></label>
+        <label>全部加進這份歌單（選填，沒有就會新增）<input name="playlist" list="playlist-names" maxlength="60" /></label>
+        <datalist id="playlist-names"></datalist>
+        <div id="import-preview" class="scroll"></div>
+        <p class="error" role="alert"></p>
+        <div class="actions">
+          <button class="btn primary" id="import-submit">檢查內容</button>
+          <button type="button" class="btn" data-close>取消</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
