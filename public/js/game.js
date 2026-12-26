@@ -230,7 +230,7 @@ function slotButton(index) {
 
 function renderGuess(notice) {
   const title = el('input', { name: 'title', autocomplete: 'off', maxLength: 200 });
-  const artist = el('input', { name: 'artist', autocomplete: 'off', maxLength: 200 });
+  const artist = el('input', { name: 'artist', autocomplete: 'off', maxLength: 200, placeholder: '合唱要寫出每一位，順序不拘' });
   const form = el('form', {
       onsubmit: (event) => {
         event.preventDefault();

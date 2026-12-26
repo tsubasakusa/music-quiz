@@ -1,6 +1,6 @@
 // 玩家用的 API。牌組不含答案，猜完、排完才分別拿到歌名與年代。
 import { HttpError, json, readBody } from './http.ts';
-import { isMatch } from './match.ts';
+import { matchArtist, matchTitle } from './match.ts';
 
 /** 一局最多發這麼多首，避免歌單很大時一次全送 */
 const DECK_LIMIT = 80;
@@ -59,8 +59,8 @@ export async function checkGuess(db: D1Database, id: number, req: Request): Prom
   const body = await readBody(req);
   const song = await findSong(db, id);
   return json({
-    titleOk: isMatch(String(body.title ?? ''), song.title, song.title_aliases),
-    artistOk: isMatch(String(body.artist ?? ''), song.artist, song.artist_aliases),
+    titleOk: matchTitle(String(body.title ?? ''), song.title, song.title_aliases),
+    artistOk: matchArtist(String(body.artist ?? ''), song.artist, song.artist_aliases),
     title: song.title,
     artist: song.artist,
   });
